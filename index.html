@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ترافع الكبرى | محاماة واستشارات قانونية</title>
+<meta name="description" content="شركة ترافع الكبرى للمحاماة والاستشارات القانونية: تمثيل أمام المحاكم، صياغة عقود، واستشارات قانونية.">
+<meta name="theme-color" content="#10231d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="ترافع الكبرى">
+<meta property="og:title" content="ترافع الكبرى | محاماة واستشارات قانونية">
+<meta property="og:description" content="تمثيل أمام المحاكم، صياغة عقود، واستشارات قانونية. عنيزة، منطقة القصيم.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2310231d'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23b8964f' stroke-width='2'/%3E%3Ctext x='32' y='43' font-family='Tahoma,Arial,sans-serif' font-size='34' font-weight='700' fill='%23d4b36e' text-anchor='middle'%3E%D8%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #10231d;          /* أخضر قضائي داكن */
+    --ink-deep: #0a1713;
+    --ink-soft: #1a3229;
+    --parchment: #ede5d3;
+    --parchment-dim: #cfc7b4;
+    --brass: #b8964f;
+    --brass-bright: #d4b36e;
+    --text-on-ink: #dcd6c6;
+    --muted-on-ink: #98a399;
+    --text-on-paper: #1d2a25;
+
+    --font-display: "Aref Ruqaa", "Amiri", "Traditional Arabic", serif;
+    --font-body: "Amiri", "EB Garamond", "Traditional Arabic", Georgia, serif;
+
+    --gutter: clamp(1.25rem, 5vw, 4.5rem);   /* موضع خط الهامش */
+    --indent: clamp(1.5rem, 4vw, 3.5rem);    /* المسافة بين الخط والمحتوى */
+    --measure: 62ch;
+  }
+
+  html[lang="en"] {
+    --font-body: "EB Garamond", "Amiri", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text-on-ink);
+    font-family: var(--font-body);
+    font-size: 1.1875rem;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="en"] body { font-size: 1.25rem; line-height: 1.65; }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--brass-bright);
+    outline-offset: 3px;
+  }
+
+  /* ---------- خط الهامش: خطّا مذكرة الدعوى ---------- */
+  .page {
+    position: relative;
+  }
+  .page::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--gutter);
+    width: 5px;
+    border-inline: 1px solid var(--brass);
+    opacity: .75;
+    transform-origin: top;
+    animation: draw-line 1.6s cubic-bezier(.6,0,.2,1) both;
+    pointer-events: none;
+    z-index: 2;
+  }
+  @keyframes draw-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+  .block {
+    padding-inline-start: calc(var(--gutter) + var(--indent));
+    padding-inline-end: var(--gutter);
+  }
+
+  /* ---------- الشريط العلوي ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    position: relative;
+    z-index: 3;
+  }
+  .topbar .brand {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--brass-bright);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .topbar nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(.9rem, 2.4vw, 2rem);
+    font-size: 1.0625rem;
+  }
+  .topbar nav a {
+    text-decoration: none;
+    color: var(--text-on-ink);
+    padding-block: .25rem;
+    border-bottom: 1px solid transparent;
+  }
+  .topbar nav a:hover { border-bottom-color: var(--brass); }
+  .lang-toggle {
+    font: inherit;
+    font-family: "EB Garamond", "Amiri", serif;
+    color: var(--brass-bright);
+    background: transparent;
+    border: 1px solid var(--brass);
+    padding: .2rem .9rem;
+    cursor: pointer;
+    line-height: 1.6;
+  }
+  html[lang="en"] .lang-toggle { font-family: "Amiri", serif; }
+  .lang-toggle:hover { background: var(--brass); color: var(--ink-deep); }
+  @media (max-width: 720px) {
+    .topbar nav a { display: none; }
+  }
+
+  /* ---------- الواجهة ---------- */
+  .hero {
+    min-height: min(88vh, 54rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(3rem, 8vh, 6rem) clamp(4rem, 10vh, 7rem);
+  }
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(4.25rem, 15.5vw, 13rem);
+    line-height: 1.25;
+    margin: 0;
+    color: var(--parchment);
+    direction: rtl;
+    text-align: start;
+    animation: rise 1.1s .35s cubic-bezier(.2,.7,.2,1) both;
+  }
+  html[lang="en"] .wordmark { text-align: left; }
+  .wordmark .second {
+    display: block;
+    color: var(--brass-bright);
+    font-weight: 400;
+    font-size: .46em;
+    line-height: 1.3;
+    margin-top: -.25em;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .hero .latin-name {
+    display: none;
+    font-family: "EB Garamond", serif;
+    font-size: 1.375rem;
+    color: var(--muted-on-ink);
+    margin: .5rem 0 0;
+  }
+  html[lang="en"] .hero .latin-name { display: block; }
+  .hero .lede {
+    max-width: 34ch;
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    line-height: 1.7;
+    margin: 2rem 0 2.25rem;
+    color: var(--text-on-ink);
+  }
+  html[lang="en"] .hero .lede { line-height: 1.45; max-width: 36ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
+
+  .btn {
+    display: inline-block;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--brass);
+    color: var(--ink-deep);
+    border: 1px solid var(--brass);
+    padding: .55rem 1.9rem;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  html[lang="en"] .btn { font-weight: 600; }
+  .btn:hover { background: var(--brass-bright); border-color: var(--brass-bright); }
+  .link-quiet {
+    color: var(--text-on-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--brass);
+    text-underline-offset: .4em;
+  }
+  .link-quiet:hover { color: var(--brass-bright); }
+
+  /* ---------- عناوين الأقسام: علامة تقطع خط الهامش ---------- */
+  .section { padding-block: clamp(4rem, 9vw, 7rem); position: relative; }
+  .section h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+    line-height: 1.5;
+    margin: 0 0 1.75rem;
+    color: var(--brass-bright);
+    position: relative;
+  }
+  html[lang="en"] .section h2 {
+    font-family: "EB Garamond", serif;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+  }
+  .section h2::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--indent) - 8px);
+    top: .78em;
+    width: 21px;
+    height: 1px;
+    background: var(--brass-bright);
+    z-index: 3;
+  }
+  .section p { max-width: var(--measure); margin: 0 0 1.1rem; }
+
+  /* ---------- نبذة: ورقة ---------- */
+  .about {
+    background: var(--parchment);
+    color: var(--text-on-paper);
+  }
+  .about h2 { color: var(--ink); }
+  .about h2::before { background: var(--ink); }
+  .about .first {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.75;
+    max-width: 40ch;
+    margin-bottom: 1.5rem;
+  }
+  html[lang="en"] .about .first { line-height: 1.4; }
+  .commitments {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    max-width: 58rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0 2.5rem;
+    border-top: 1px solid var(--ink);
+  }
+  .commitments li { padding-block: 1.25rem; }
+  .commitments strong { display: block; font-size: 1.3125rem; }
+  .commitments span { color: #45534d; }
+
+  /* ---------- مجالات العمل ---------- */
+  .areas {
+    margin: 2.5rem 0 0;
+    max-width: 64rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+  }
+  .areas div {
+    padding-block: 1.4rem 1.5rem;
+    border-top: 1px solid rgba(184,150,79,.45);
+  }
+  .areas dt {
+    font-weight: 700;
+    font-size: 1.4375rem;
+    color: var(--parchment);
+    margin-bottom: .15rem;
+  }
+  html[lang="en"] .areas dt { font-weight: 600; }
+  .areas dd { margin: 0; color: var(--muted-on-ink); max-width: 44ch; }
+
+  /* ---------- طريقة العمل: تسلسل فعلي ---------- */
+  .process { background: var(--ink-deep); }
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    max-width: 46rem;
+  }
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    gap: 0 1rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid rgba(184,150,79,.3);
+  }
+  .steps li::before {
+    content: counter(step, arabic-indic);
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    line-height: 1.3;
+    color: var(--brass-bright);
+  }
+  html[lang="en"] .steps li::before {
+    content: counter(step);
+    font-family: "EB Garamond", serif;
+    font-style: italic;
+  }
+  .steps strong { display: block; font-size: 1.375rem; color: var(--parchment); }
+  .steps span { color: var(--muted-on-ink); }
+
+  /* ---------- تواصل ---------- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    max-width: 68rem;
+    margin-top: 2rem;
+  }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  form { display: grid; gap: 1.1rem; }
+  label { display: grid; gap: .25rem; font-weight: 700; color: var(--parchment); }
+  html[lang="en"] label { font-weight: 600; }
+  input, textarea {
+    font: inherit;
+    font-weight: 400;
+    color: var(--parchment);
+    background: var(--ink-soft);
+    border: 1px solid rgba(184,150,79,.45);
+    border-radius: 0;
+    padding: .55rem .85rem;
+    width: 100%;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--brass-bright); box-shadow: 0 0 0 1px var(--brass-bright); }
+  textarea { min-height: 8.5rem; resize: vertical; }
+  form .btn { justify-self: start; margin-top: .4rem; }
+  .form-note { font-size: 1rem; color: var(--muted-on-ink); margin: 0; }
+  .form-status { margin: 0; color: var(--brass-bright); min-height: 1.9em; }
+
+  .details { margin: 0; }
+  .details div { padding-block: .9rem; border-top: 1px solid rgba(184,150,79,.3); }
+  .details dt { color: var(--muted-on-ink); font-size: 1.0625rem; }
+  .details dd { margin: 0; font-size: 1.3125rem; color: var(--parchment); }
+  .details dd a { text-decoration: none; }
+  .details dd a:hover { color: var(--brass-bright); }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .todo {
+    background: rgba(212,179,110,.16);
+    outline: 1px dashed var(--brass);
+    outline-offset: 2px;
+    padding-inline: .3em;
+  }
+
+  /* ---------- التذييل ---------- */
+  footer {
+    background: var(--ink-deep);
+    padding-block: 2rem 2.5rem;
+    font-size: 1.0625rem;
+    color: var(--muted-on-ink);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 2rem;
+    justify-content: space-between;
+  }
+  footer .brand { font-family: var(--font-display); color: var(--brass-bright); font-size: 1.375rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .page::before, .wordmark { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar block">
+    <a class="brand" href="#top" aria-label="ترافع الكبرى">ترافع الكبرى</a>
+    <nav aria-label="التنقل الرئيسي" data-i18n-aria="navLabel">
+      <a href="#about" data-i18n="navAbout">من نحن</a>
+      <a href="#areas" data-i18n="navAreas">مجالات العمل</a>
+      <a href="#process" data-i18n="navProcess">كيف نعمل</a>
+      <a href="#contact" data-i18n="navContact">تواصل معنا</a>
+      <button class="lang-toggle" type="button" id="langToggle" aria-label="Switch to English">English</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero block">
+      <h1 class="wordmark" lang="ar">ترافع <span class="second">الكبرى</span></h1>
+      <p class="latin-name">Tarafu Al-Kubra, Advocates and Legal Consultants</p>
+      <p class="lede" data-i18n="lede">نمثّلك أمام المحاكم، ونصوغ عقودك، ونجيب عن أسئلتك القانونية بلغة تفهمها.</p>
+      <div class="actions">
+        <a class="btn" href="#contact" data-i18n="ctaConsult">اطلب استشارة</a>
+        <a class="link-quiet" href="#areas" data-i18n="ctaAreas">تعرّف على مجالات عملنا</a>
+      </div>
+    </section>
+
+    <section class="section about block" id="about">
+      <h2 data-i18n="aboutTitle">من نحن</h2>
+      <p class="first" data-i18n="aboutFirst">ترافع الكبرى شركة محاماة واستشارات قانونية تخدم الأفراد والشركات.</p>
+      <p data-i18n="aboutBody">نتولى القضية من أول استشارة حتى تنفيذ الحكم، ونشرح لك في كل مرحلة أين وصلت قضيتك وما الخطوة التالية. لا نعدك بنتيجة لا نملكها، ونقول لك رأينا في موقفك القانوني بصراحة قبل أن تلتزم بأي شيء.</p>
+      <ul class="commitments">
+        <li><strong data-i18n="c1Title">رأي صريح من البداية</strong><span data-i18n="c1Body">تعرف نقاط القوة والضعف في موقفك قبل أن تقرر.</span></li>
+        <li><strong data-i18n="c2Title">أتعاب مكتوبة ومحددة</strong><span data-i18n="c2Body">نتفق على الأتعاب كتابةً قبل بدء العمل.</span></li>
+        <li><strong data-i18n="c3Title">سرّية تامة</strong><span data-i18n="c3Body">معلوماتك ومستنداتك لا يطّلع عليها غير فريق قضيتك.</span></li>
+      </ul>
+    </section>
+
+    <section class="section block" id="areas">
+      <h2 data-i18n="areasTitle">مجالات العمل</h2>
+      <p data-i18n="areasIntro">نعمل في المجالات التالية، ترافعاً واستشارةً.</p>
+      <dl class="areas">
+        <div><dt data-i18n="a1T">القضايا التجارية</dt><dd data-i18n="a1D">منازعات الشركات والشركاء، والعقود التجارية، والمطالبات المالية.</dd></div>
+        <div><dt data-i18n="a2T">قضايا العمل</dt><dd data-i18n="a2D">مستحقات نهاية الخدمة، والفصل، وعقود العمل ولوائحه، للمنشآت والعاملين.</dd></div>
+        <div><dt data-i18n="a3T">قضايا المواريث</dt><dd data-i18n="a3D">حصر الورثة، وقسمة التركات، ومنازعات الميراث بين الورثة.</dd></div>
+        <div><dt data-i18n="a4T">العقارات</dt><dd data-i18n="a4D">منازعات الملكية والإيجار، وعقود البيع والتطوير العقاري.</dd></div>
+        <div><dt data-i18n="a5T">صياغة العقود ومراجعتها</dt><dd data-i18n="a5D">نكتب عقدك أو نراجعه قبل التوقيع ونبيّن لك ما يترتب على كل بند.</dd></div>
+        <div><dt data-i18n="a6T">التحكيم وتحصيل الديون</dt><dd data-i18n="a6D">تمثيل في هيئات التحكيم، ومتابعة طلبات التنفيذ حتى استلام الحق.</dd></div>
+      </dl>
+    </section>
+
+    <section class="section process block" id="process">
+      <h2 data-i18n="processTitle">كيف نعمل</h2>
+      <ol class="steps">
+        <li><div><strong data-i18n="s1T">الاستشارة الأولى</strong><span data-i18n="s1D">تعرض علينا موضوعك ومستنداتك، ونسمع منك قبل أن نحكم.</span></div></li>
+        <li><div><strong data-i18n="s2T">دراسة الموقف</strong><span data-i18n="s2D">نراجع الأوراق والأنظمة ذات العلاقة ونعطيك رأينا والخيارات المتاحة.</span></div></li>
+        <li><div><strong data-i18n="s3T">الاتفاق</strong><span data-i18n="s3D">نوقّع معك عقداً يحدد نطاق العمل والأتعاب.</span></div></li>
+        <li><div><strong data-i18n="s4T">الترافع والمتابعة</strong><span data-i18n="s4D">نكتب المذكرات ونحضر الجلسات ونبلغك بما جرى بعد كل جلسة.</span></div></li>
+        <li><div><strong data-i18n="s5T">التنفيذ</strong><span data-i18n="s5D">نتابع تنفيذ الحكم حتى تستلم حقك.</span></div></li>
+      </ol>
+    </section>
+
+    <section class="section block" id="contact">
+      <h2 data-i18n="contactTitle">تواصل معنا</h2>
+      <p data-i18n="contactIntro">اكتب لنا موضوعك باختصار ونعاود الاتصال بك لتحديد موعد الاستشارة.</p>
+      <div class="contact-grid">
+        <form id="contactForm" novalidate>
+          <label><span data-i18n="fName">الاسم</span>
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label><span data-i18n="fPhone">رقم الجوال</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" required>
+          </label>
+          <label><span data-i18n="fMsg">موضوع الاستشارة</span>
+            <textarea name="message" required></textarea>
+          </label>
+          <button class="btn" type="submit" data-i18n="fSend">إرسال الطلب</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="form-note" data-i18n="fNote">عند الإرسال يفتح برنامج البريد لديك برسالة جاهزة، وما عليك إلا الضغط على إرسال.</p>
+        </form>
+
+        <dl class="details">
+          <div><dt data-i18n="dPhone">الهاتف</dt><dd><a href="tel:+966550065130"><span class="ltr" id="phoneText">055 006 5130</span></a></dd></div>
+          <div><dt data-i18n="dEmail">البريد الإلكتروني</dt><dd><a id="emailLink" href="mailto:lawyersss024@gmail.com"><span class="ltr" id="emailText">lawyersss024@gmail.com</span></a></dd></div>
+          <div><dt data-i18n="dAddress">العنوان</dt><dd><span data-i18n="dAddressV">عنيزة، منطقة القصيم</span></dd></div>
+          <div><dt data-i18n="dHours">ساعات العمل</dt><dd><span data-i18n="dHoursV">من الأحد إلى الخميس، ٩ ص إلى ٥ م</span></dd></div>
+          <div><dt data-i18n="dLicense">رقم الترخيص</dt><dd><span class="ltr">482943</span></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="block">
+    <span class="brand">ترافع الكبرى</span>
+    <span>© <span id="year"></span> <span data-i18n="rights">شركة ترافع الكبرى للمحاماة والاستشارات القانونية. جميع الحقوق محفوظة.</span></span>
+  </footer>
+</div>
+
+<script>
+  // ===== بيانات الشركة: عدّل هذه القيم فقط =====
+  var COMPANY_EMAIL = "lawyersss024@gmail.com";
+
+  // ===== الترجمة الإنجليزية =====
+  var EN = {
+    navAbout: "About",
+    navAreas: "Practice areas",
+    navProcess: "How we work",
+    navContact: "Contact",
+    lede: "We represent you in court, draft your contracts, and answer your legal questions in language you understand.",
+    ctaConsult: "Request a consultation",
+    ctaAreas: "See our practice areas",
+    aboutTitle: "About us",
+    aboutFirst: "Tarafu Al-Kubra is a law firm serving individuals and companies.",
+    aboutBody: "We carry a case from the first consultation through to enforcement of the judgment, and at every stage we tell you where your case stands and what comes next. We do not promise outcomes we cannot control, and we give you our honest view of your legal position before you commit to anything.",
+    c1Title: "A frank opinion from the start",
+    c1Body: "You know the strengths and weaknesses of your position before you decide.",
+    c2Title: "Fees agreed in writing",
+    c2Body: "We agree the fees in writing before any work begins.",
+    c3Title: "Strict confidentiality",
+    c3Body: "Only the team on your case sees your information and documents.",
+    areasTitle: "Practice areas",
+    areasIntro: "We litigate and advise in the following areas.",
+    a1T: "Commercial disputes",
+    a1D: "Company and partner disputes, commercial contracts, and financial claims.",
+    a2T: "Employment",
+    a2D: "End-of-service dues, dismissal, employment contracts and policies, for employers and employees.",
+    a3T: "Inheritance",
+    a3D: "Determination of heirs, division of estates, and inheritance disputes between heirs.",
+    a4T: "Real estate",
+    a4D: "Ownership and lease disputes, sale contracts, and property development agreements.",
+    a5T: "Contract drafting and review",
+    a5D: "We draft or review your contract before you sign and explain what each clause commits you to.",
+    a6T: "Arbitration and debt recovery",
+    a6D: "Representation before arbitral tribunals, and enforcement follow-up until you are paid.",
+    processTitle: "How we work",
+    s1T: "First consultation",
+    s1D: "You present your matter and documents. We listen before we judge.",
+    s2T: "Case assessment",
+    s2D: "We review the papers and the relevant law, then give you our opinion and your options.",
+    s3T: "Engagement",
+    s3D: "We sign an agreement with you that sets the scope of work and the fees.",
+    s4T: "Litigation and follow-up",
+    s4D: "We write the pleadings, attend the hearings, and report to you after each one.",
+    s5T: "Enforcement",
+    s5D: "We follow the judgment through enforcement until you receive what you are owed.",
+    contactTitle: "Contact us",
+    contactIntro: "Tell us briefly about your matter and we will call you back to arrange a consultation.",
+    fName: "Name",
+    fPhone: "Mobile number",
+    fMsg: "About your matter",
+    fSend: "Send request",
+    fNote: "Sending opens your email app with the message ready. All you do is press send.",
+    dPhone: "Phone",
+    dEmail: "Email",
+    dAddress: "Address",
+    dAddressV: "Unaizah, Al-Qassim Region",
+    dHours: "Working hours",
+    dHoursV: "Sunday to Thursday, 9 am to 5 pm",
+    dLicense: "License number",
+    rights: "Tarafu Al-Kubra, Advocates and Legal Consultants. All rights reserved."
+  };
+
+  var MSG = {
+    ar: {
+      title: "ترافع الكبرى | محاماة واستشارات قانونية",
+      navLabel: "التنقل الرئيسي",
+      toggle: "English", toggleLabel: "Switch to English",
+      missing: "أكمل الاسم ورقم الجوال وموضوع الاستشارة ثم أعد الإرسال.",
+      opened: "فتحنا برنامج البريد برسالتك. اضغط إرسال هناك لإتمام الطلب.",
+      subject: "طلب استشارة من ", lName: "الاسم: ", lPhone: "الجوال: "
+    },
+    en: {
+      title: "Tarafu Al-Kubra | Advocates and Legal Consultants",
+      navLabel: "Main navigation",
+      toggle: "العربية", toggleLabel: "التحويل إلى العربية",
+      missing: "Fill in your name, mobile number and matter, then send again.",
+      opened: "Your email app is open with the message. Press send there to finish.",
+      subject: "Consultation request from ", lName: "Name: ", lPhone: "Mobile: "
+    }
+  };
+
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var AR = {};
+  nodes.forEach(function (n) { AR[n.dataset.i18n] = n.textContent; });
+
+  var toggle = document.getElementById("langToggle");
+  var statusEl = document.getElementById("formStatus");
+  var lang = "ar";
+
+  function setLang(next) {
+    lang = next;
+    var dict = next === "en" ? EN : AR;
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "en" ? "ltr" : "rtl";
+    nodes.forEach(function (n) {
+      var v = dict[n.dataset.i18n];
+      if (v) n.textContent = v;
+    });
+    document.title = MSG[next].title;
+    document.querySelector("nav").setAttribute("aria-label", MSG[next].navLabel);
+    toggle.textContent = MSG[next].toggle;
+    toggle.setAttribute("aria-label", MSG[next].toggleLabel);
+    toggle.lang = next === "en" ? "ar" : "en";
+    statusEl.textContent = "";
+    try { localStorage.setItem("lang", next); } catch (e) {}
+  }
+
+  toggle.addEventListener("click", function () { setLang(lang === "ar" ? "en" : "ar"); });
+
+  try { if (localStorage.getItem("lang") === "en") setLang("en"); } catch (e) {}
+
+  // البريد وسنة التذييل
+  document.getElementById("emailLink").href = "mailto:" + COMPANY_EMAIL;
+  document.getElementById("emailText").textContent = COMPANY_EMAIL;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // نموذج التواصل: يجهّز رسالة بريد
+  document.getElementById("contactForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, m = MSG[lang];
+    var name = f.name.value.trim(), phone = f.phone.value.trim(), message = f.message.value.trim();
+    if (!name || !phone || !message) {
+      statusEl.textContent = m.missing;
+      (!name ? f.name : !phone ? f.phone : f.message).focus();
+      return;
+    }
+    var body = m.lName + name + "\n" + m.lPhone + phone + "\n\n" + message;
+    window.location.href = "mailto:" + COMPANY_EMAIL +
+      "?subject=" + encodeURIComponent(m.subject + name) +
+      "&body=" + encodeURIComponent(body);
+    statusEl.textContent = m.opened;
+  });
+</script>
+</body>
+</html>
