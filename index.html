@@ -357,6 +357,31 @@
     padding-inline: .3em;
   }
 
+  /* ---------- واتساب ---------- */
+  .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.6rem; margin-top: .4rem; }
+  .form-actions .btn { margin-top: 0; display: inline-flex; align-items: center; gap: .6rem; }
+  .form-actions .btn svg { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
+  button.link-quiet { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .wa-float {
+    position: fixed;
+    inset-block-end: clamp(1rem, 3vw, 1.75rem);
+    inset-inline-end: clamp(1rem, 3vw, 1.75rem);
+    z-index: 10;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--brass);
+    color: var(--ink-deep);
+    border: 1px solid var(--brass-bright);
+    box-shadow: 0 6px 22px rgba(0,0,0,.45);
+    transition: background .2s, transform .2s;
+  }
+  .wa-float:hover { background: var(--brass-bright); transform: translateY(-2px); }
+  .wa-float svg { width: 1.9rem; height: 1.9rem; fill: currentColor; }
+  footer.block { padding-inline-end: calc(var(--gutter) + 4.5rem); }
+
   /* ---------- التذييل ---------- */
   footer {
     background: var(--ink-deep);
@@ -373,7 +398,8 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .page::before, .wordmark { animation: none; }
-    .btn { transition: none; }
+    .btn, .wa-float { transition: none; }
+    .wa-float:hover { transform: none; }
   }
 </style>
 </head>
@@ -451,13 +477,17 @@
           <label><span data-i18n="fMsg">موضوع الاستشارة</span>
             <textarea name="message" required></textarea>
           </label>
-          <button class="btn" type="submit" data-i18n="fSend">إرسال الطلب</button>
+          <div class="form-actions">
+            <button class="btn" type="submit" data-channel="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#waIcon"/></svg><span data-i18n="fSend">إرسال عبر واتساب</span></button>
+            <button class="link-quiet" type="submit" data-channel="mail" data-i18n="fSendMail">أو أرسل بالبريد الإلكتروني</button>
+          </div>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-          <p class="form-note" data-i18n="fNote">عند الإرسال يفتح برنامج البريد لديك برسالة جاهزة، وما عليك إلا الضغط على إرسال.</p>
+          <p class="form-note" data-i18n="fNote">عند الإرسال يفتح واتساب أو برنامج البريد برسالتك جاهزة، وما عليك إلا الضغط على إرسال.</p>
         </form>
 
         <dl class="details">
           <div><dt data-i18n="dPhone">الهاتف</dt><dd><a href="tel:+966550065130"><span class="ltr" id="phoneText">055 006 5130</span></a></dd></div>
+          <div><dt data-i18n="dWa">واتساب</dt><dd><a class="wa-link" href="https://wa.me/966550065130" target="_blank" rel="noopener" data-i18n="dWaV">ابدأ محادثة</a></dd></div>
           <div><dt data-i18n="dEmail">البريد الإلكتروني</dt><dd><a id="emailLink" href="mailto:lawyersss024@gmail.com"><span class="ltr" id="emailText">lawyersss024@gmail.com</span></a></dd></div>
           <div><dt data-i18n="dAddress">العنوان</dt><dd><span data-i18n="dAddressV">عنيزة، منطقة القصيم</span></dd></div>
           <div><dt data-i18n="dHours">ساعات العمل</dt><dd><span data-i18n="dHoursV">من الأحد إلى الخميس، ٩ ص إلى ٥ م</span></dd></div>
@@ -471,11 +501,16 @@
     <span class="brand">ترافع الكبرى</span>
     <span>© <span id="year"></span> <span data-i18n="rights">شركة ترافع الكبرى للمحاماة والاستشارات القانونية. جميع الحقوق محفوظة.</span></span>
   </footer>
+
+  <a class="wa-float wa-link" id="waFloat" href="https://wa.me/966550065130" target="_blank" rel="noopener" aria-label="راسلنا على واتساب" title="راسلنا على واتساب">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path id="waIcon" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
 </div>
 
 <script>
   // ===== بيانات الشركة: عدّل هذه القيم فقط =====
   var COMPANY_EMAIL = "lawyersss024@gmail.com";
+  var COMPANY_WHATSAPP = "966550065130";   // رقم واتساب بالصيغة الدولية بدون + أو أصفار
 
   // ===== الترجمة الإنجليزية =====
   var EN = {
@@ -525,8 +560,11 @@
     fName: "Name",
     fPhone: "Mobile number",
     fMsg: "About your matter",
-    fSend: "Send request",
-    fNote: "Sending opens your email app with the message ready. All you do is press send.",
+    fSend: "Send on WhatsApp",
+    fSendMail: "Or send by email",
+    fNote: "Sending opens WhatsApp or your email app with your message ready. All you do is press send.",
+    dWa: "WhatsApp",
+    dWaV: "Start a chat",
     dPhone: "Phone",
     dEmail: "Email",
     dAddress: "Address",
@@ -544,6 +582,9 @@
       toggle: "English", toggleLabel: "Switch to English",
       missing: "أكمل الاسم ورقم الجوال وموضوع الاستشارة ثم أعد الإرسال.",
       opened: "فتحنا برنامج البريد برسالتك. اضغط إرسال هناك لإتمام الطلب.",
+      openedWa: "فتحنا واتساب برسالتك. اضغط إرسال هناك لإتمام الطلب.",
+      waLabel: "راسلنا على واتساب",
+      waHello: "السلام عليكم، أرغب في استشارة قانونية.",
       subject: "طلب استشارة من ", lName: "الاسم: ", lPhone: "الجوال: "
     },
     en: {
@@ -552,6 +593,9 @@
       toggle: "العربية", toggleLabel: "التحويل إلى العربية",
       missing: "Fill in your name, mobile number and matter, then send again.",
       opened: "Your email app is open with the message. Press send there to finish.",
+      openedWa: "WhatsApp is open with your message. Press send there to finish.",
+      waLabel: "Message us on WhatsApp",
+      waHello: "Hello, I would like a legal consultation.",
       subject: "Consultation request from ", lName: "Name: ", lPhone: "Mobile: "
     }
   };
@@ -579,8 +623,21 @@
     toggle.setAttribute("aria-label", MSG[next].toggleLabel);
     toggle.lang = next === "en" ? "ar" : "en";
     statusEl.textContent = "";
+    setWhatsAppLinks();
     try { localStorage.setItem("lang", next); } catch (e) {}
   }
+
+  function waUrl(text) {
+    return "https://wa.me/" + COMPANY_WHATSAPP + "?text=" + encodeURIComponent(text);
+  }
+  function setWhatsAppLinks() {
+    var m = MSG[lang], url = waUrl(m.waHello);
+    document.querySelectorAll(".wa-link").forEach(function (a) { a.href = url; });
+    var f = document.getElementById("waFloat");
+    f.setAttribute("aria-label", m.waLabel);
+    f.title = m.waLabel;
+  }
+  setWhatsAppLinks();
 
   toggle.addEventListener("click", function () { setLang(lang === "ar" ? "en" : "ar"); });
 
@@ -602,6 +659,12 @@
       return;
     }
     var body = m.lName + name + "\n" + m.lPhone + phone + "\n\n" + message;
+    var channel = e.submitter && e.submitter.dataset.channel === "mail" ? "mail" : "wa";
+    if (channel === "wa") {
+      window.open(waUrl(body), "_blank", "noopener");
+      statusEl.textContent = m.openedWa;
+      return;
+    }
     window.location.href = "mailto:" + COMPANY_EMAIL +
       "?subject=" + encodeURIComponent(m.subject + name) +
       "&body=" + encodeURIComponent(body);
